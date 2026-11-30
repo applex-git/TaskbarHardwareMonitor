@@ -1,0 +1,149 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Главное окно -->
+    <sys:String x:Key="MainWindow_Title">Taskbar Hardware Monitor — Настройки</sys:String>
+    <sys:String x:Key="HardwareTree_Title">Дерево оборудования</sys:String>
+    <sys:String x:Key="HardwareTree_AddButton">Добавить выбранный датчик на панель</sys:String>
+    <sys:String x:Key="SensorsList_Title">Датчики на панели задач</sys:String>
+
+    <!-- Настройки датчика -->
+    <sys:String x:Key="SensorSettings_Title">Настройки выбранного датчика</sys:String>
+    <sys:String x:Key="SensorSettings_CustomLabel">Подпись (необязательно)</sys:String>
+    <sys:String x:Key="SensorSettings_Row">Строка на панели</sys:String>
+    <sys:String x:Key="SensorSettings_Row1">Строка 1</sys:String>
+    <sys:String x:Key="SensorSettings_Row2">Строка 2</sys:String>
+    <sys:String x:Key="SensorSettings_DisplayMode">Режим отображения</sys:String>
+    <sys:String x:Key="SensorSettings_TextOnly">Только текст</sys:String>
+    <sys:String x:Key="SensorSettings_Sparkline">Текст + график</sys:String>
+    <sys:String x:Key="SensorSettings_ProgressBar">Текст + прогресс-бар</sys:String>
+    <sys:String x:Key="SensorSettings_Unit">Единица измерения</sys:String>
+    <sys:String x:Key="SensorSettings_DecimalPlaces">Знаков после запятой</sys:String>
+    <sys:String x:Key="SensorSettings_MarginLeft">Отступ слева, px</sys:String>
+    <sys:String x:Key="SensorSettings_CellWidth">Ширина ячейки (0 = Авто, px)</sys:String>
+    <sys:String x:Key="SensorSettings_WarningThreshold">Предупреждение (Warning)</sys:String>
+    <sys:String x:Key="SensorSettings_CriticalThreshold">Критическое (Critical)</sys:String>
+    <sys:String x:Key="SensorSettings_NotSet">Не задан</sys:String>
+    <sys:String x:Key="SensorSettings_AutoScale">Авто-масштаб (МГц→ГГц, КБ→МБ)</sys:String>
+    <sys:String x:Key="SensorSettings_TextColor">Цвет текста датчика</sys:String>
+    <sys:String x:Key="SensorSettings_Auto">Авто</sys:String>
+    <sys:String x:Key="SensorSettings_White">Белый</sys:String>
+    <sys:String x:Key="SensorSettings_Cyan">Голубой</sys:String>
+    <sys:String x:Key="SensorSettings_Green">Зелёный</sys:String>
+    <sys:String x:Key="SensorSettings_Yellow">Жёлтый</sys:String>
+    <sys:String x:Key="SensorSettings_Orange">Оранжевый</sys:String>
+    <sys:String x:Key="SensorSettings_Red">Красный</sys:String>
+    <sys:String x:Key="SensorSettings_HexPlaceholder">HEX (#FFFFFF)</sys:String>
+    <sys:String x:Key="SensorSettings_SelectPrompt">Выберите датчик в списке выше для редактирования</sys:String>
+    <sys:String x:Key="SensorSettings_LabelPrefix">Подпись:</sys:String>
+    <sys:String x:Key="SensorSettings_ValueOnly">Только значение</sys:String>
+
+    <!-- Иконка датчика -->
+    <sys:String x:Key="SensorSettings_UseIcon">Иконка вместо подписи</sys:String>
+    <sys:String x:Key="SensorSettings_IconGlyph">Глиф иконки</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetCpu">Чип CPU</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetGpu">Видеокарта</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetTemp">Термометр</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFan">Вентилятор</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetRam">Память ОЗУ</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetNetDown">Сеть ↓</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetNetUp">Сеть ↑</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetDisk">Накопитель (SSD/HDD)</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetNetGeneral">Сеть (Ethernet/Wi-Fi)</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetPower">Питание / Мощность</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFrequency">Частота / Спидометр</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSystem">Система / ПК</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetUptime">Время / Аптайм</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetLoad">Нагрузка / Пульс</sys:String>
+    <sys:String x:Key="SensorSettings_IconCustomPlaceholder">Свой глиф (\uE950)</sys:String>
+
+    <!-- Внешний вид виджета -->
+    <sys:String x:Key="WidgetAppearance_Title">Внешний вид виджета (шрифт, подложка, сетка)</sys:String>
+    <sys:String x:Key="WidgetAppearance_FontFamily">Семейство шрифта</sys:String>
+    <sys:String x:Key="WidgetAppearance_FontSize">Размер шрифта (pt)</sys:String>
+    <sys:String x:Key="WidgetAppearance_FontOpacity">Прозрачность шрифта</sys:String>
+    <sys:String x:Key="WidgetAppearance_Acrylic">Размытие (Acrylic)</sys:String>
+    <sys:String x:Key="WidgetAppearance_Background">Подложка-затенение</sys:String>
+    <sys:String x:Key="WidgetAppearance_BackgroundOpacity">Прозрачность подложки</sys:String>
+    <sys:String x:Key="WidgetAppearance_CornerRadius">Скругление углов (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_TextAlignment">Выравнивание в ячейке</sys:String>
+    <sys:String x:Key="WidgetAppearance_AlignLeft">По левому краю</sys:String>
+    <sys:String x:Key="WidgetAppearance_AlignCenter">По центру</sys:String>
+    <sys:String x:Key="WidgetAppearance_AlignRight">По правому краю</sys:String>
+    <sys:String x:Key="WidgetAppearance_PaddingX">Отступ подложки X (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_PaddingY">Отступ подложки Y (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_HOffset">Сдвиг по горизонтали (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_RowSpacing">Межстрочный интервал (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_ColumnSpacing">Отступ колонок (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_PlacementMode">Режим размещения</sys:String>
+    <sys:String x:Key="WidgetAppearance_PlacementTaskbar">На панели задач</sys:String>
+    <sys:String x:Key="WidgetAppearance_PlacementFloating">Плавающий на экране</sys:String>
+    <sys:String x:Key="WidgetAppearance_TaskbarAlignment">Сторона панели задач</sys:String>
+    <sys:String x:Key="WidgetAppearance_TaskbarAlignmentLeft">Слева</sys:String>
+    <sys:String x:Key="WidgetAppearance_TaskbarAlignmentRight">Справа возле трея</sys:String>
+    <sys:String x:Key="WidgetAppearance_LockPosition">Закрепить позицию</sys:String>
+    <sys:String x:Key="WidgetAppearance_LockPositionToolTip">Запретить перетаскивание виджета</sys:String>
+    <sys:String x:Key="WidgetAppearance_ResetCenter">Сбросить в центр экрана</sys:String>
+
+    <!-- Интервал и нижняя панель -->
+    <sys:String x:Key="PollingInterval_Label">Интервал опроса (мс):</sys:String>
+    <sys:String x:Key="AutoStart_Label">Запускать вместе с Windows (без окна UAC)</sys:String>
+    <sys:String x:Key="Button_Donate">Поддержать</sys:String>
+    <sys:String x:Key="Button_Export">Экспорт...</sys:String>
+    <sys:String x:Key="Button_Import">Импорт...</sys:String>
+    <sys:String x:Key="Button_Save">Сохранить настройки</sys:String>
+    <sys:String x:Key="Button_Hide">Свернуть в панель задач</sys:String>
+
+    <!-- Тема и язык -->
+    <sys:String x:Key="Theme_Label">Тема окна</sys:String>
+    <sys:String x:Key="Theme_System">Системная</sys:String>
+    <sys:String x:Key="Theme_Dark">Тёмная</sys:String>
+    <sys:String x:Key="Theme_Light">Светлая</sys:String>
+    <sys:String x:Key="Language_Label">Язык</sys:String>
+    <sys:String x:Key="Language_Russian">Русский</sys:String>
+    <sys:String x:Key="Language_English">English</sys:String>
+
+    <!-- Flyout -->
+    <sys:String x:Key="Flyout_HistoryTitle">История за последние 60 секунд</sys:String>
+    <sys:String x:Key="Flyout_TopCpu">Топ-3 процесса по CPU</sys:String>
+    <sys:String x:Key="Flyout_TopNetwork">Топ-3 процесса по сетевой активности</sys:String>
+    <sys:String x:Key="Flyout_ResetTraffic">Сброс трафика</sys:String>
+    <sys:String x:Key="Flyout_Pause">Пауза</sys:String>
+    <sys:String x:Key="Flyout_Settings">Настройки</sys:String>
+    <sys:String x:Key="Flyout_NoData">Нет данных</sys:String>
+    <sys:String x:Key="Flyout_NoConnections">Нет активных соединений</sys:String>
+    <sys:String x:Key="Flyout_Connections">соед.</sys:String>
+
+    <!-- Систрей -->
+    <sys:String x:Key="Tray_OpenSettings">Открыть настройки</sys:String>
+    <sys:String x:Key="Tray_PauseMonitoring">Приостановить мониторинг</sys:String>
+    <sys:String x:Key="Tray_ResumeMonitoring">Возобновить мониторинг</sys:String>
+    <sys:String x:Key="Tray_Exit">Выход</sys:String>
+
+    <!-- Сообщения -->
+    <sys:String x:Key="Msg_SavedTitle">Настройки сохранены</sys:String>
+    <sys:String x:Key="Msg_SavedContent">Файл config.json обновлён рядом с исполняемым файлом.</sys:String>
+    <sys:String x:Key="Msg_ExportTitle">Экспорт настроек</sys:String>
+    <sys:String x:Key="Msg_ExportSuccessTitle">Экспорт выполнен</sys:String>
+    <sys:String x:Key="Msg_ExportSuccessContent">Настройки сохранены в файл:\n{0}</sys:String>
+    <sys:String x:Key="Msg_ExportErrorTitle">Ошибка экспорта</sys:String>
+    <sys:String x:Key="Msg_ExportErrorContent">Не удалось сохранить файл:\n{0}</sys:String>
+    <sys:String x:Key="Msg_ImportTitle">Импорт настроек</sys:String>
+    <sys:String x:Key="Msg_ImportErrorTitle">Ошибка импорта</sys:String>
+    <sys:String x:Key="Msg_ImportErrorContent">Файл содержит некорректные данные.</sys:String>
+    <sys:String x:Key="Msg_ImportSuccessTitle">Импорт выполнен</sys:String>
+    <sys:String x:Key="Msg_ImportSuccessContent">Настройки загружены из файла:\n{0}\n\nНажмите «Сохранить настройки» для записи в config.json.</sys:String>
+    <sys:String x:Key="Msg_ImportReadErrorContent">Не удалось прочитать файл:\n{0}</sys:String>
+    <sys:String x:Key="Msg_AutoStartErrorTitle">Не удалось изменить автозапуск</sys:String>
+    <sys:String x:Key="Msg_AutoStartErrorContent">Планировщик заданий Windows отклонил операцию. Убедитесь, что приложение запущено с правами администратора (см. требование requireAdministrator в app.manifest).</sys:String>
+
+    <!-- Диалог поддержки -->
+    <sys:String x:Key="Donate_Title">Поддержать проект</sys:String>
+    <sys:String x:Key="Donate_Thanks">Спасибо, что пользуетесь Taskbar Hardware Monitor! Если программа оказалась полезной, вы можете поддержать её развитие:</sys:String>
+    <sys:String x:Key="Donate_BoostyButton">Открыть Boosty</sys:String>
+    <sys:String x:Key="Donate_UsdtLabel">USDT (сеть Polygon):</sys:String>
+    <sys:String x:Key="Donate_CopyUsdt">Скопировать адрес</sys:String>
+    <sys:String x:Key="Donate_Copied">Скопировано ✓</sys:String>
+
+</ResourceDictionary>

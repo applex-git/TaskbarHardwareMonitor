@@ -1,0 +1,25 @@
+# Build outputs
+bin/
+obj/
+publish/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# VS Code
+.vscode/
+
+# JetBrains Rider / IntelliJ
+.idea/
+
+# Debug symbols and logs
+*.pdb
+*.log
+
+# Application config (may contain local paths)
+config.json
+
+# Windows
+Thumbs.db

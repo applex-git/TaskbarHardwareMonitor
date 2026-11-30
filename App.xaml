@@ -1,0 +1,23 @@
+<Application x:Class="TaskbarHardwareMonitor.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Подключаем тему и контролы WPF-UI (Fluent Design).
+                     Конкретная тема (Dark/Light) переопределяется сервисом App.ApplyTheme -->
+                <ui:ThemesDictionary Theme="Dark" />
+                <ui:ControlsDictionary />
+
+                <!-- Словарь локализации (по умолчанию русский, переключается динамически) -->
+                <ResourceDictionary Source="Resources/Strings.ru.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Цвет текста датчиков на панели задач по умолчанию (белый).
+                 Реально переопределяется TaskbarWidgetWindow в зависимости от темы панели задач. -->
+            <SolidColorBrush x:Key="TaskbarWidgetForeground" Color="White"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

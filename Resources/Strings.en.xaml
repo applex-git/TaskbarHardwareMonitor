@@ -1,0 +1,149 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Main Window -->
+    <sys:String x:Key="MainWindow_Title">Taskbar Hardware Monitor — Settings</sys:String>
+    <sys:String x:Key="HardwareTree_Title">Hardware Tree</sys:String>
+    <sys:String x:Key="HardwareTree_AddButton">Add selected sensor to taskbar</sys:String>
+    <sys:String x:Key="SensorsList_Title">Taskbar Sensors</sys:String>
+
+    <!-- Sensor Settings -->
+    <sys:String x:Key="SensorSettings_Title">Selected Sensor Settings</sys:String>
+    <sys:String x:Key="SensorSettings_CustomLabel">Label (optional)</sys:String>
+    <sys:String x:Key="SensorSettings_Row">Taskbar Row</sys:String>
+    <sys:String x:Key="SensorSettings_Row1">Row 1</sys:String>
+    <sys:String x:Key="SensorSettings_Row2">Row 2</sys:String>
+    <sys:String x:Key="SensorSettings_DisplayMode">Display Mode</sys:String>
+    <sys:String x:Key="SensorSettings_TextOnly">Text only</sys:String>
+    <sys:String x:Key="SensorSettings_Sparkline">Text + sparkline</sys:String>
+    <sys:String x:Key="SensorSettings_ProgressBar">Text + progress bar</sys:String>
+    <sys:String x:Key="SensorSettings_Unit">Unit</sys:String>
+    <sys:String x:Key="SensorSettings_DecimalPlaces">Decimal Places</sys:String>
+    <sys:String x:Key="SensorSettings_MarginLeft">Left Margin, px</sys:String>
+    <sys:String x:Key="SensorSettings_CellWidth">Cell Width (0 = Auto, px)</sys:String>
+    <sys:String x:Key="SensorSettings_WarningThreshold">Warning Threshold</sys:String>
+    <sys:String x:Key="SensorSettings_CriticalThreshold">Critical Threshold</sys:String>
+    <sys:String x:Key="SensorSettings_NotSet">Not set</sys:String>
+    <sys:String x:Key="SensorSettings_AutoScale">Auto-scale (MHz→GHz, KB→MB)</sys:String>
+    <sys:String x:Key="SensorSettings_TextColor">Sensor Text Color</sys:String>
+    <sys:String x:Key="SensorSettings_Auto">Auto</sys:String>
+    <sys:String x:Key="SensorSettings_White">White</sys:String>
+    <sys:String x:Key="SensorSettings_Cyan">Cyan</sys:String>
+    <sys:String x:Key="SensorSettings_Green">Green</sys:String>
+    <sys:String x:Key="SensorSettings_Yellow">Yellow</sys:String>
+    <sys:String x:Key="SensorSettings_Orange">Orange</sys:String>
+    <sys:String x:Key="SensorSettings_Red">Red</sys:String>
+    <sys:String x:Key="SensorSettings_HexPlaceholder">HEX (#FFFFFF)</sys:String>
+    <sys:String x:Key="SensorSettings_SelectPrompt">Select a sensor from the list above to edit</sys:String>
+    <sys:String x:Key="SensorSettings_LabelPrefix">Label:</sys:String>
+    <sys:String x:Key="SensorSettings_ValueOnly">Value only</sys:String>
+
+    <!-- Sensor Icon -->
+    <sys:String x:Key="SensorSettings_UseIcon">Icon instead of label</sys:String>
+    <sys:String x:Key="SensorSettings_IconGlyph">Icon glyph</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetCpu">CPU chip</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetGpu">GPU</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetTemp">Thermometer</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFan">Fan</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetRam">RAM</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetNetDown">Net ↓</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetNetUp">Net ↑</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetDisk">Drive (SSD/HDD)</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetNetGeneral">Network (Ethernet/Wi-Fi)</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetPower">Power / Wattage</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFrequency">Frequency / Speedometer</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSystem">System / PC</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetUptime">Time / Uptime</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetLoad">Load / Pulse</sys:String>
+    <sys:String x:Key="SensorSettings_IconCustomPlaceholder">Custom glyph (\uE950)</sys:String>
+
+    <!-- Widget Appearance -->
+    <sys:String x:Key="WidgetAppearance_Title">Widget Appearance (font, background, grid)</sys:String>
+    <sys:String x:Key="WidgetAppearance_FontFamily">Font Family</sys:String>
+    <sys:String x:Key="WidgetAppearance_FontSize">Font Size (pt)</sys:String>
+    <sys:String x:Key="WidgetAppearance_FontOpacity">Font Opacity</sys:String>
+    <sys:String x:Key="WidgetAppearance_Acrylic">Acrylic Blur</sys:String>
+    <sys:String x:Key="WidgetAppearance_Background">Background Shading</sys:String>
+    <sys:String x:Key="WidgetAppearance_BackgroundOpacity">Background Opacity</sys:String>
+    <sys:String x:Key="WidgetAppearance_CornerRadius">Corner Radius (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_TextAlignment">Cell Alignment</sys:String>
+    <sys:String x:Key="WidgetAppearance_AlignLeft">Left</sys:String>
+    <sys:String x:Key="WidgetAppearance_AlignCenter">Center</sys:String>
+    <sys:String x:Key="WidgetAppearance_AlignRight">Right</sys:String>
+    <sys:String x:Key="WidgetAppearance_PaddingX">Background Padding X (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_PaddingY">Background Padding Y (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_HOffset">Horizontal Offset (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_RowSpacing">Row Spacing (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_ColumnSpacing">Column Spacing (px)</sys:String>
+    <sys:String x:Key="WidgetAppearance_PlacementMode">Placement Mode</sys:String>
+    <sys:String x:Key="WidgetAppearance_PlacementTaskbar">On Taskbar</sys:String>
+    <sys:String x:Key="WidgetAppearance_PlacementFloating">Floating on Screen</sys:String>
+    <sys:String x:Key="WidgetAppearance_TaskbarAlignment">Taskbar Side</sys:String>
+    <sys:String x:Key="WidgetAppearance_TaskbarAlignmentLeft">Left</sys:String>
+    <sys:String x:Key="WidgetAppearance_TaskbarAlignmentRight">Right (near tray)</sys:String>
+    <sys:String x:Key="WidgetAppearance_LockPosition">Lock Position</sys:String>
+    <sys:String x:Key="WidgetAppearance_LockPositionToolTip">Disable widget dragging</sys:String>
+    <sys:String x:Key="WidgetAppearance_ResetCenter">Reset to Screen Center</sys:String>
+
+    <!-- Polling & Bottom Panel -->
+    <sys:String x:Key="PollingInterval_Label">Polling Interval (ms):</sys:String>
+    <sys:String x:Key="AutoStart_Label">Start with Windows (no UAC prompt)</sys:String>
+    <sys:String x:Key="Button_Donate">Donate</sys:String>
+    <sys:String x:Key="Button_Export">Export...</sys:String>
+    <sys:String x:Key="Button_Import">Import...</sys:String>
+    <sys:String x:Key="Button_Save">Save Settings</sys:String>
+    <sys:String x:Key="Button_Hide">Minimize to Tray</sys:String>
+
+    <!-- Theme & Language -->
+    <sys:String x:Key="Theme_Label">Window Theme</sys:String>
+    <sys:String x:Key="Theme_System">System</sys:String>
+    <sys:String x:Key="Theme_Dark">Dark</sys:String>
+    <sys:String x:Key="Theme_Light">Light</sys:String>
+    <sys:String x:Key="Language_Label">Language</sys:String>
+    <sys:String x:Key="Language_Russian">Русский</sys:String>
+    <sys:String x:Key="Language_English">English</sys:String>
+
+    <!-- Flyout -->
+    <sys:String x:Key="Flyout_HistoryTitle">Last 60 seconds history</sys:String>
+    <sys:String x:Key="Flyout_TopCpu">Top 3 processes by CPU</sys:String>
+    <sys:String x:Key="Flyout_TopNetwork">Top 3 processes by network activity</sys:String>
+    <sys:String x:Key="Flyout_ResetTraffic">Reset Traffic</sys:String>
+    <sys:String x:Key="Flyout_Pause">Pause</sys:String>
+    <sys:String x:Key="Flyout_Settings">Settings</sys:String>
+    <sys:String x:Key="Flyout_NoData">No data</sys:String>
+    <sys:String x:Key="Flyout_NoConnections">No active connections</sys:String>
+    <sys:String x:Key="Flyout_Connections">conn.</sys:String>
+
+    <!-- Tray -->
+    <sys:String x:Key="Tray_OpenSettings">Open Settings</sys:String>
+    <sys:String x:Key="Tray_PauseMonitoring">Pause Monitoring</sys:String>
+    <sys:String x:Key="Tray_ResumeMonitoring">Resume Monitoring</sys:String>
+    <sys:String x:Key="Tray_Exit">Exit</sys:String>
+
+    <!-- Messages -->
+    <sys:String x:Key="Msg_SavedTitle">Settings Saved</sys:String>
+    <sys:String x:Key="Msg_SavedContent">config.json has been updated next to the executable.</sys:String>
+    <sys:String x:Key="Msg_ExportTitle">Export Settings</sys:String>
+    <sys:String x:Key="Msg_ExportSuccessTitle">Export Complete</sys:String>
+    <sys:String x:Key="Msg_ExportSuccessContent">Settings saved to file:\n{0}</sys:String>
+    <sys:String x:Key="Msg_ExportErrorTitle">Export Error</sys:String>
+    <sys:String x:Key="Msg_ExportErrorContent">Could not save file:\n{0}</sys:String>
+    <sys:String x:Key="Msg_ImportTitle">Import Settings</sys:String>
+    <sys:String x:Key="Msg_ImportErrorTitle">Import Error</sys:String>
+    <sys:String x:Key="Msg_ImportErrorContent">The file contains invalid data.</sys:String>
+    <sys:String x:Key="Msg_ImportSuccessTitle">Import Complete</sys:String>
+    <sys:String x:Key="Msg_ImportSuccessContent">Settings loaded from file:\n{0}\n\nClick \"Save Settings\" to write to config.json.</sys:String>
+    <sys:String x:Key="Msg_ImportReadErrorContent">Could not read file:\n{0}</sys:String>
+    <sys:String x:Key="Msg_AutoStartErrorTitle">Could not change auto-start</sys:String>
+    <sys:String x:Key="Msg_AutoStartErrorContent">Windows Task Scheduler rejected the operation. Make sure the app is running with administrator privileges (see requireAdministrator in app.manifest).</sys:String>
+
+    <!-- Donate dialog -->
+    <sys:String x:Key="Donate_Title">Support the Project</sys:String>
+    <sys:String x:Key="Donate_Thanks">Thank you for using Taskbar Hardware Monitor! If you find this tool useful, you can support its development:</sys:String>
+    <sys:String x:Key="Donate_BoostyButton">Open Boosty</sys:String>
+    <sys:String x:Key="Donate_UsdtLabel">USDT (Polygon network):</sys:String>
+    <sys:String x:Key="Donate_CopyUsdt">Copy Address</sys:String>
+    <sys:String x:Key="Donate_Copied">Copied ✓</sys:String>
+
+</ResourceDictionary>
