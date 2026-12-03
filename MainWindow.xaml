@@ -1,4 +1,4 @@
-<ui:FluentWindow x:Class="TaskbarHardwareMonitor.MainWindow"
+﻿<ui:FluentWindow x:Class="TaskbarHardwareMonitor.MainWindow"
                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                   xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
@@ -160,7 +160,7 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0" 
-                                               Text="{Binding OriginalName}" 
+                                               Text="{Binding EffectiveName}" 
                                                FontWeight="Bold" 
                                                FontSize="12"
                                                VerticalAlignment="Center"
@@ -275,20 +275,29 @@
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
 
                                     <TextBlock Grid.Row="0" Grid.ColumnSpan="3" Text="{DynamicResource SensorSettings_Title}"
                                                FontWeight="SemiBold" FontSize="13" Margin="4,0,4,8"
                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
 
-                                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,8" VerticalAlignment="Top">
+                                    <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,0,0,8" VerticalAlignment="Top">
+                                        <TextBlock Text="{DynamicResource SensorSettings_DisplayName}" FontSize="11" Opacity="0.7"/>
+                                        <ui:TextBox Text="{Binding DisplayName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                    PlaceholderText="{Binding OriginalName}"
+                                                    Height="30"
+                                                    VerticalContentAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,8" VerticalAlignment="Top">
                                         <TextBlock Text="{DynamicResource SensorSettings_CustomLabel}" FontSize="11" Opacity="0.7"/>
                                         <ui:TextBox Text="{Binding CustomLabel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                     Height="30"
                                                     VerticalContentAlignment="Center"/>
                                     </StackPanel>
 
-                                    <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,8" VerticalAlignment="Top">
+                                    <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,8" VerticalAlignment="Top">
                                         <TextBlock Text="{DynamicResource SensorSettings_Row}" FontSize="11" Opacity="0.7"/>
                                         <ComboBox SelectedIndex="{Binding Row, Mode=TwoWay}"
                                                   Height="30"
@@ -298,7 +307,7 @@
                                         </ComboBox>
                                     </StackPanel>
 
-                                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,8" VerticalAlignment="Top">
+                                    <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,0,8" VerticalAlignment="Top">
                                         <TextBlock Text="{DynamicResource SensorSettings_DisplayMode}" FontSize="11" Opacity="0.7"/>
                                         <ComboBox SelectedValue="{Binding DataContext.SelectedDisplayModeString, RelativeSource={RelativeSource AncestorType=ui:FluentWindow}, Mode=TwoWay}"
                                                   SelectedValuePath="Tag"
@@ -310,14 +319,14 @@
                                         </ComboBox>
                                     </StackPanel>
 
-                                    <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,8" VerticalAlignment="Top">
+                                    <StackPanel Grid.Row="3" Grid.Column="2" Margin="0,0,0,8" VerticalAlignment="Top">
                                         <TextBlock Text="{DynamicResource SensorSettings_Unit}" FontSize="11" Opacity="0.7"/>
                                         <ui:TextBox Text="{Binding Unit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                     Height="30"
                                                     VerticalContentAlignment="Center"/>
                                     </StackPanel>
 
-                                    <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,0,8" VerticalAlignment="Top">
+                                    <StackPanel Grid.Row="4" Grid.Column="0" Margin="0,0,0,8" VerticalAlignment="Top">
                                         <TextBlock Text="{DynamicResource SensorSettings_DecimalPlaces}" FontSize="11" Opacity="0.7"/>
                                         <Border Background="{DynamicResource TextControlBackground}"
                                                 CornerRadius="4"
@@ -344,7 +353,7 @@
                                         </Border>
                                     </StackPanel>
 
-                                    <StackPanel Grid.Row="3" Grid.Column="2" Margin="0,0,0,8" VerticalAlignment="Top">
+                                    <StackPanel Grid.Row="4" Grid.Column="2" Margin="0,0,0,8" VerticalAlignment="Top">
                                         <TextBlock Text="{DynamicResource SensorSettings_MarginLeft}" FontSize="11" Opacity="0.7"/>
                                         <Border Background="{DynamicResource TextControlBackground}"
                                                 CornerRadius="4"
@@ -371,7 +380,7 @@
                                         </Border>
                                     </StackPanel>
 
-                                    <StackPanel Grid.Row="4" Grid.Column="0" Margin="0,0,0,8" VerticalAlignment="Top">
+                                    <StackPanel Grid.Row="5" Grid.Column="0" Margin="0,0,0,8" VerticalAlignment="Top">
                                         <TextBlock Text="{DynamicResource SensorSettings_CellWidth}" FontSize="11" Opacity="0.7"/>
                                         <Border Background="{DynamicResource TextControlBackground}"
                                                 CornerRadius="4"
@@ -399,7 +408,7 @@
                                     </StackPanel>
 
                                     <!-- Иконка вместо подписи -->
-                                    <StackPanel Grid.Row="5" Grid.ColumnSpan="3" Margin="4,6,4,0">
+                                    <StackPanel Grid.Row="6" Grid.ColumnSpan="3" Margin="4,6,4,0">
                                         <CheckBox Content="{DynamicResource SensorSettings_UseIcon}"
                                                   IsChecked="{Binding UseIcon, Mode=TwoWay}"
                                                   VerticalAlignment="Center"
@@ -408,7 +417,7 @@
                                     </StackPanel>
 
                                     <!-- Выбор иконки (компактный выпадающий список) -->
-                                    <StackPanel Grid.Row="6" Grid.ColumnSpan="3" Margin="4,4,4,0">
+                                    <StackPanel Grid.Row="7" Grid.ColumnSpan="3" Margin="4,4,4,0">
                                         <StackPanel.Style>
                                             <Style TargetType="StackPanel">
                                                 <Setter Property="Visibility" Value="Collapsed"/>
@@ -440,102 +449,270 @@
                                                     <TextBlock Text="{DynamicResource SensorSettings_IconPresetFan}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- CPU -->
+                                            <!-- Процессор (CPU) -->
                                             <ComboBoxItem Tag="&#xE950;">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE950;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
                                                     <TextBlock Text="{DynamicResource SensorSettings_IconPresetCpu}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- GPU -->
+                                            <!-- Материнская плата -->
+                                            <ComboBoxItem Tag="&#xE7F4;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE7F4;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetMotherboard}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Видеокарта (GPU) -->
                                             <ComboBoxItem Tag="&#xF211;">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xF211;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
                                                     <TextBlock Text="{DynamicResource SensorSettings_IconPresetGpu}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- Температура -->
+                                            <!-- 3D / Игровая нагрузка -->
+                                            <ComboBoxItem Tag="&#xE7FC;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE7FC;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPreset3D}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Температура (Термометр) -->
                                             <ComboBoxItem Tag="&#xE9CA;">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE9CA;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
                                                     <TextBlock Text="{DynamicResource SensorSettings_IconPresetTemp}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- ОЗУ -->
+                                            <!-- Нагрев / Hotspot (Огонь) -->
+                                            <ComboBoxItem Tag="&#xEC48;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xEC48;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetHotspot}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Охлаждение (Снежинка) -->
+                                            <ComboBoxItem Tag="&#xE9C8;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE9C8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetCooling}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Оперативная память (RAM) -->
                                             <ComboBoxItem Tag="&#xE964;">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE964;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
                                                     <TextBlock Text="{DynamicResource SensorSettings_IconPresetRam}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- Накопитель -->
+                                            <!-- Видеопамять / Кэш (VRAM) -->
+                                            <ComboBoxItem Tag="&#xE7B8;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE7B8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetVram}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Накопитель (SSD / HDD) -->
                                             <ComboBoxItem Tag="&#xEDA2;">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xEDA2;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
                                                     <TextBlock Text="{DynamicResource SensorSettings_IconPresetDisk}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- Сеть: Скачивание -->
+                                            <!-- Скачивание / Чтение ↓ -->
                                             <ComboBoxItem Tag="&#xE896;">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE896;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
                                                     <TextBlock Text="{DynamicResource SensorSettings_IconPresetNetDown}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- Сеть: Отдача -->
+                                            <!-- Отдача / Запись ↑ -->
                                             <ComboBoxItem Tag="&#xE898;">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE898;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
                                                     <TextBlock Text="{DynamicResource SensorSettings_IconPresetNetUp}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- Сеть: Общая -->
+                                            <!-- Входящий трафик -->
+                                            <ComboBoxItem Tag="&#xE74B;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE74B;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetTrafficIn}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Исходящий трафик -->
+                                            <ComboBoxItem Tag="&#xE74A;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE74A;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetTrafficOut}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Сеть проводная (Ethernet) -->
                                             <ComboBoxItem Tag="&#xE968;">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE968;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
-                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetNetGeneral}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetEthernet}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- Питание -->
+                                            <!-- Беспроводная сеть (Wi-Fi) -->
+                                            <ComboBoxItem Tag="&#xE701;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE701;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetWifi}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Интернет (Глобус) -->
+                                            <ComboBoxItem Tag="&#xE774;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE774;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetInternet}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Мощность / Ватты (Молния) -->
                                             <ComboBoxItem Tag="&#xE945;">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE945;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
                                                     <TextBlock Text="{DynamicResource SensorSettings_IconPresetPower}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- Частота -->
+                                            <!-- Напряжение / Вольтаж -->
+                                            <ComboBoxItem Tag="&#xEBAA;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xEBAA;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetVoltage}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Питание (Розетка) -->
+                                            <ComboBoxItem Tag="&#xE83F;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE83F;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetOutlet}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Частота (Спидометр) -->
                                             <ComboBoxItem Tag="&#xEC4A;">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xEC4A;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
                                                     <TextBlock Text="{DynamicResource SensorSettings_IconPresetFrequency}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- Система -->
-                                            <ComboBoxItem Tag="&#xE770;">
+                                            <!-- Нагрузка в % (График) -->
+                                            <ComboBoxItem Tag="&#xE9D9;">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="&#xE770;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
-                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetSystem}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                    <TextBlock Text="&#xE9D9;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetLoad}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- Время / Аптайм -->
+                                            <!-- Активность / Пульс -->
+                                            <ComboBoxItem Tag="&#xEB51;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xEB51;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetActivity}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Время работы / Аптайм -->
                                             <ComboBoxItem Tag="&#xE916;">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE916;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
                                                     <TextBlock Text="{DynamicResource SensorSettings_IconPresetUptime}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
-                                            <!-- Нагрузка / Пульс -->
-                                            <ComboBoxItem Tag="&#xEB51;">
+                                            <!-- Система / Компьютер -->
+                                            <ComboBoxItem Tag="&#xE770;">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="&#xEB51;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
-                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetLoad}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                    <TextBlock Text="&#xE770;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetSystem}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Дисплей / FPS -->
+                                            <ComboBoxItem Tag="&#xE7F8;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE7F8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetDisplay}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Звук / Аудио -->
+                                            <ComboBoxItem Tag="&#xE767;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE767;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetAudio}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Яркость / Подсветка -->
+                                            <ComboBoxItem Tag="&#xE706;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE706;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetBrightness}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Сенсор / Сигнал -->
+                                            <ComboBoxItem Tag="&#xE9CE;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE9CE;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetSensor}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Регулятор / ШИМ -->
+                                            <ComboBoxItem Tag="&#xE9F5;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE9F5;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetPwm}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Контроллер / Настройки -->
+                                            <ComboBoxItem Tag="&#xE713;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE713;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetController}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Избранный датчик -->
+                                            <ComboBoxItem Tag="&#xE734;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE734;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetFavorite}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Предупреждение / Лимит -->
+                                            <ComboBoxItem Tag="&#xE7BA;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE7BA;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetWarning}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Защита / Стабильность -->
+                                            <ComboBoxItem Tag="&#xEA18;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xEA18;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetProtection}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Активный процесс -->
+                                            <ComboBoxItem Tag="&#xE768;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE768;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetProcess}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Обновление / Цикл -->
+                                            <ComboBoxItem Tag="&#xE72C;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE72C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetRefresh}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </ComboBoxItem>
+                                            <!-- Файловая система / Раздел -->
+                                            <ComboBoxItem Tag="&#xE8B7;">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE8B7;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Width="20" TextAlignment="Center"/>
+                                                    <TextBlock Text="{DynamicResource SensorSettings_IconPresetFileSystem}" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </ComboBoxItem>
                                         </ComboBox>
                                     </StackPanel>
 
                                     <!-- Индивидуальный цвет текста датчика -->
-                                    <StackPanel Grid.Row="7" Grid.ColumnSpan="3" Margin="4,6,4,0">
+                                    <StackPanel Grid.Row="8" Grid.ColumnSpan="3" Margin="4,6,4,0">
                                         <TextBlock Text="{DynamicResource SensorSettings_TextColor}" FontSize="11" Opacity="0.7" Margin="0,0,0,4"/>
                                         <WrapPanel Orientation="Horizontal">
                                             <Button x:Name="ColorAutoBtn" Click="OnSensorColorPresetClick" Tag="" 
@@ -917,6 +1094,7 @@
                                  Content="{DynamicResource AutoStart_Label}"
                                  Checked="OnAutoStartToggled" Unchecked="OnAutoStartToggled"
                                  VerticalAlignment="Center" Margin="0,0,16,0"/>
+                <ui:Button Icon="{ui:SymbolIcon ArrowSync16}" Click="OnCheckUpdatesClick" ToolTip="{DynamicResource Button_CheckUpdates}" Margin="0,0,8,0"/>
                 <ui:Button Content="{DynamicResource Button_Donate}" Icon="{ui:SymbolIcon Heart16}" Click="OnDonateClick" Margin="0,0,8,0"/>
                 <ui:Button Content="{DynamicResource Button_Export}" Click="OnExportClick" Margin="0,0,4,0"/>
                 <ui:Button Content="{DynamicResource Button_Import}" Click="OnImportClick" Margin="0,0,8,0"/>

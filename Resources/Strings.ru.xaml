@@ -10,6 +10,7 @@
 
     <!-- Настройки датчика -->
     <sys:String x:Key="SensorSettings_Title">Настройки выбранного датчика</sys:String>
+    <sys:String x:Key="SensorSettings_DisplayName">Название датчика</sys:String>
     <sys:String x:Key="SensorSettings_CustomLabel">Подпись (необязательно)</sys:String>
     <sys:String x:Key="SensorSettings_Row">Строка на панели</sys:String>
     <sys:String x:Key="SensorSettings_Row1">Строка 1</sys:String>
@@ -56,6 +57,51 @@
     <sys:String x:Key="SensorSettings_IconPresetSystem">Система / ПК</sys:String>
     <sys:String x:Key="SensorSettings_IconPresetUptime">Время / Аптайм</sys:String>
     <sys:String x:Key="SensorSettings_IconPresetLoad">Нагрузка / Пульс</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetBoard">Плата / Контроллер</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetGamepad">Игровой режим / 3D</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFire">Нагрев / Hotspot</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSnowflake">Охлаждение / Холод</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetVram">Видеопамять / Кэш</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetDownloadDouble">Входящий поток</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetUploadDouble">Исходящий поток</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetWifi">Беспроводная сеть (Wi-Fi)</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetGlobe">Интернет / Глобальная сеть</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetVoltage">Напряжение / Вольтаж</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetPlug">Энергопотребление</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetChart">Нагрузка в %</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetMonitor">Дисплей / Монитор</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSpeaker">Звук / Аудио</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSun">Яркость / Подсветка</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetRadar">Датчик / Сенсор</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSliders">Регулятор / ШИМ</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetGear">Контроллер / Настройки</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetStar">Избранный датчик</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetWarning">Предупреждение / Лимит</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetShield">Защита / Стабильность</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetPlay">Активный процесс</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSync">Обновление / Цикл</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFolder">Файловая система / Раздел</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetMotherboard">Материнская плата</sys:String>
+    <sys:String x:Key="SensorSettings_IconPreset3D">3D / Игровой режим</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetHotspot">Нагрев / Hotspot</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetCooling">Охлаждение / Холод</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetTrafficIn">Входящий трафик</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetTrafficOut">Исходящий трафик</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetEthernet">Ethernet / Проводная сеть</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetInternet">Интернет</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetOutlet">Розетка / Питание</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetActivity">Активность</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetDisplay">Дисплей / FPS</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetAudio">Звук / Аудио</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetBrightness">Яркость</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSensor">Датчик / Сенсор</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetPwm">ШИМ / Вентилятор</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetController">Контроллер</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFavorite">Избранное</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetProtection">Защита / Стабильность</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetProcess">Активный процесс</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetRefresh">Обновление / Цикл</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFileSystem">Файловая система / Раздел</sys:String>
     <sys:String x:Key="SensorSettings_IconCustomPlaceholder">Свой глиф (\uE950)</sys:String>
 
     <!-- Внешний вид виджета -->
@@ -145,5 +191,16 @@
     <sys:String x:Key="Donate_UsdtLabel">USDT (сеть Polygon):</sys:String>
     <sys:String x:Key="Donate_CopyUsdt">Скопировать адрес</sys:String>
     <sys:String x:Key="Donate_Copied">Скопировано ✓</sys:String>
+
+    <!-- Обновления -->
+    <sys:String x:Key="Button_CheckUpdates">Проверить обновления</sys:String>
+    <sys:String x:Key="Update_Title">Обновление приложения</sys:String>
+    <sys:String x:Key="Update_AlreadyLatest">У вас установлена последняя версия</sys:String>
+    <sys:String x:Key="Update_NewVersionAvailable">Доступна новая версия {0}</sys:String>
+    <sys:String x:Key="Update_ReleaseNotes">Список изменений:</sys:String>
+    <sys:String x:Key="Update_UpdateNow">Обновить сейчас</sys:String>
+    <sys:String x:Key="Update_Later">Позже</sys:String>
+    <sys:String x:Key="Update_ErrorTitle">Ошибка обновления</sys:String>
+    <sys:String x:Key="Update_ErrorContent">Не удалось установить обновление:\n{0}</sys:String>
 
 </ResourceDictionary>

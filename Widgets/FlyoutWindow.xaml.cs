@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
+using System.Windows.Interop;
 using System.Windows.Media.Animation;
 using TaskbarHardwareMonitor.Controls;
 using TaskbarHardwareMonitor.Models;
@@ -52,6 +53,17 @@ namespace TaskbarHardwareMonitor.Widgets
             SizeChanged += (_, _) => PositionNeedsUpdate?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Возвращает HWND этого окна для вызовов Win32 API (GetWindowRect и т.п.).
+        /// Используется TaskbarWidgetWindow для получения экранных координат flyout
+        /// в физических пикселях при проверке hover-позиции курсора.
+        /// </summary>
+        public IntPtr GetHwnd()
+        {
+            var helper = new WindowInteropHelper(this);
+            return helper.Handle;
+        }
+
         /// <summary>Перестраивает спарклайны и топ-3 процессов по актуальным данным.</summary>
         public void RefreshHistory()
         {
@@ -65,20 +77,10 @@ namespace TaskbarHardwareMonitor.Widgets
                 double current = values.Length > 0 ? values.Last() : 0;
                 string formattedValue = SensorDisplayControl.FormatSensorValue(current, s);
                 
-                // Формируем короткое имя: если есть CustomLabel — используем его,
-                // иначе убираем длинные префиксы оборудования до слэша
-                string label;
-                if (!string.IsNullOrWhiteSpace(s.CustomLabel))
-                {
-                    label = s.CustomLabel;
-                }
-                else
-                {
-                    // Убираем префиксы типа "Система (Windows API) / ", "AMD Ryzen 7 9700X / " и т.д.
-                    label = ShortenSensorName(s.OriginalName);
-                }
+                // Используем EffectiveName: если задан DisplayName — он, иначе очищенное OriginalName
+                string label = s.EffectiveName;
                 
-                return new FlyoutSensorRow { Label = label, Value = $" — {formattedValue}", SparklinePoints = points };
+                return new FlyoutSensorRow { Label = label, Value = formattedValue, SparklinePoints = points };
             }).ToList();
 
             HistoryItemsControl.ItemsSource = rows;
@@ -162,26 +164,6 @@ namespace TaskbarHardwareMonitor.Widgets
             }
 
             return string.Join(" ", points);
-        }
-
-        /// <summary>
-        /// Сокращает техническое имя датчика, убирая длинные префиксы оборудования до слэша.
-        /// Например: "AMD Ryzen 7 9700X / Temperature" → "Temperature",
-        /// "NVIDIA GeForce RTX 5070 / GPU Core" → "GPU Core".
-        /// </summary>
-        private static string ShortenSensorName(string originalName)
-        {
-            if (string.IsNullOrWhiteSpace(originalName))
-                return originalName;
-
-            // Ищем последний слэш с пробелами вокруг — это разделитель "Оборудование / Датчик"
-            int slashIndex = originalName.LastIndexOf(" / ", StringComparison.Ordinal);
-            if (slashIndex >= 0 && slashIndex < originalName.Length - 3)
-            {
-                return originalName.Substring(slashIndex + 3).Trim();
-            }
-
-            return originalName;
         }
 
         public void ShowAnimated()

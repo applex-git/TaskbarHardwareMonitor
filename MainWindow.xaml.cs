@@ -881,7 +881,10 @@ namespace TaskbarHardwareMonitor
             _ = new Wpf.Ui.Controls.MessageBox
             {
                 Title = LocalizationService.GetString("Msg_SavedTitle"),
-                Content = LocalizationService.GetString("Msg_SavedContent")
+                Content = LocalizationService.GetString("Msg_SavedContent"),
+                IsPrimaryButtonEnabled = false,
+                IsSecondaryButtonEnabled = false,
+                CloseButtonText = "OK"
             }.ShowDialogAsync();
         }
 
@@ -916,7 +919,10 @@ namespace TaskbarHardwareMonitor
                 _ = new Wpf.Ui.Controls.MessageBox
                 {
                     Title = LocalizationService.GetString("Msg_ExportSuccessTitle"),
-                    Content = string.Format(LocalizationService.GetString("Msg_ExportSuccessContent"), dialog.FileName)
+                    Content = string.Format(LocalizationService.GetString("Msg_ExportSuccessContent"), dialog.FileName),
+                    IsPrimaryButtonEnabled = false,
+                    IsSecondaryButtonEnabled = false,
+                    CloseButtonText = "OK"
                 }.ShowDialogAsync();
             }
             catch (Exception ex)
@@ -924,7 +930,10 @@ namespace TaskbarHardwareMonitor
                 _ = new Wpf.Ui.Controls.MessageBox
                 {
                     Title = LocalizationService.GetString("Msg_ExportErrorTitle"),
-                    Content = string.Format(LocalizationService.GetString("Msg_ExportErrorContent"), ex.Message)
+                    Content = string.Format(LocalizationService.GetString("Msg_ExportErrorContent"), ex.Message),
+                    IsPrimaryButtonEnabled = false,
+                    IsSecondaryButtonEnabled = false,
+                    CloseButtonText = "OK"
                 }.ShowDialogAsync();
             }
         }
@@ -949,7 +958,10 @@ namespace TaskbarHardwareMonitor
                     _ = new Wpf.Ui.Controls.MessageBox
                     {
                         Title = LocalizationService.GetString("Msg_ImportErrorTitle"),
-                        Content = LocalizationService.GetString("Msg_ImportErrorContent")
+                        Content = LocalizationService.GetString("Msg_ImportErrorContent"),
+                        IsPrimaryButtonEnabled = false,
+                        IsSecondaryButtonEnabled = false,
+                        CloseButtonText = "OK"
                     }.ShowDialogAsync();
                     return;
                 }
@@ -1010,7 +1022,10 @@ namespace TaskbarHardwareMonitor
                 _ = new Wpf.Ui.Controls.MessageBox
                 {
                     Title = LocalizationService.GetString("Msg_ImportSuccessTitle"),
-                    Content = string.Format(LocalizationService.GetString("Msg_ImportSuccessContent"), dialog.FileName)
+                    Content = string.Format(LocalizationService.GetString("Msg_ImportSuccessContent"), dialog.FileName),
+                    IsPrimaryButtonEnabled = false,
+                    IsSecondaryButtonEnabled = false,
+                    CloseButtonText = "OK"
                 }.ShowDialogAsync();
             }
             catch (Exception ex)
@@ -1018,7 +1033,10 @@ namespace TaskbarHardwareMonitor
                 _ = new Wpf.Ui.Controls.MessageBox
                 {
                     Title = LocalizationService.GetString("Msg_ImportErrorTitle"),
-                    Content = string.Format(LocalizationService.GetString("Msg_ImportErrorContent"), ex.Message)
+                    Content = string.Format(LocalizationService.GetString("Msg_ImportErrorContent"), ex.Message),
+                    IsPrimaryButtonEnabled = false,
+                    IsSecondaryButtonEnabled = false,
+                    CloseButtonText = "OK"
                 }.ShowDialogAsync();
             }
         }
@@ -1039,7 +1057,10 @@ namespace TaskbarHardwareMonitor
                 _ = new Wpf.Ui.Controls.MessageBox
                 {
                     Title = LocalizationService.GetString("Msg_AutoStartErrorTitle"),
-                    Content = LocalizationService.GetString("Msg_AutoStartErrorContent")
+                    Content = LocalizationService.GetString("Msg_AutoStartErrorContent"),
+                    IsPrimaryButtonEnabled = false,
+                    IsSecondaryButtonEnabled = false,
+                    CloseButtonText = "OK"
                 }.ShowDialogAsync();
                 return;
             }
@@ -1221,9 +1242,122 @@ namespace TaskbarHardwareMonitor
             };
             messageBox.PrimaryButtonText = null;
             messageBox.SecondaryButtonText = null;
+            messageBox.IsPrimaryButtonEnabled = false;
+            messageBox.IsSecondaryButtonEnabled = false;
             messageBox.CloseButtonText = "OK";
 
             await messageBox.ShowDialogAsync();
+        }
+
+        /// <summary>
+        /// Обработчик нажатия кнопки проверки обновлений.
+        /// </summary>
+        private async void OnCheckUpdatesClick(object sender, RoutedEventArgs e)
+        {
+            var updateService = new UpdateService();
+            var updateInfo = await updateService.CheckForUpdatesAsync();
+
+            if (updateInfo == null)
+            {
+                // Установлена последняя версия
+                var messageBox = new Wpf.Ui.Controls.MessageBox
+                {
+                    Title = LocalizationService.GetString("Update_Title"),
+                    Content = LocalizationService.GetString("Update_AlreadyLatest"),
+                    Width = 400
+                };
+                messageBox.PrimaryButtonText = null;
+                messageBox.SecondaryButtonText = null;
+                messageBox.IsPrimaryButtonEnabled = false;
+                messageBox.IsSecondaryButtonEnabled = false;
+                messageBox.CloseButtonText = "OK";
+                await messageBox.ShowDialogAsync();
+                return;
+            }
+
+            // Есть новая версия — показываем диалог
+            var content = new StackPanel { Margin = new Thickness(0, 4, 0, 0) };
+            
+            content.Children.Add(new System.Windows.Controls.TextBlock
+            {
+                Text = string.Format(LocalizationService.GetString("Update_NewVersionAvailable"), updateInfo.Version),
+                FontWeight = FontWeights.SemiBold,
+                FontSize = 14,
+                Margin = new Thickness(0, 0, 0, 12)
+            });
+
+            if (!string.IsNullOrWhiteSpace(updateInfo.ReleaseNotes))
+            {
+                content.Children.Add(new System.Windows.Controls.TextBlock
+                {
+                    Text = LocalizationService.GetString("Update_ReleaseNotes"),
+                    FontWeight = FontWeights.SemiBold,
+                    Margin = new Thickness(0, 0, 0, 4)
+                });
+
+                content.Children.Add(new System.Windows.Controls.TextBlock
+                {
+                    Text = updateInfo.ReleaseNotes,
+                    TextWrapping = TextWrapping.Wrap,
+                    Margin = new Thickness(0, 0, 0, 12)
+                });
+            }
+
+            // Прогресс-бар для скачивания
+            var progressBar = new System.Windows.Controls.ProgressBar
+            {
+                Height = 4,
+                IsIndeterminate = true,
+                Visibility = Visibility.Collapsed,
+                Margin = new Thickness(0, 8, 0, 0)
+            };
+            content.Children.Add(progressBar);
+
+            var updateBox = new Wpf.Ui.Controls.MessageBox
+            {
+                Title = LocalizationService.GetString("Update_Title"),
+                Content = content,
+                Width = 500
+            };
+
+            updateBox.PrimaryButtonText = LocalizationService.GetString("Update_UpdateNow");
+            updateBox.IsPrimaryButtonEnabled = true;
+            updateBox.SecondaryButtonText = null;
+            updateBox.IsSecondaryButtonEnabled = false;
+            updateBox.CloseButtonText = LocalizationService.GetString("Update_Later");
+
+            var result = await updateBox.ShowDialogAsync();
+
+            if (result == Wpf.Ui.Controls.MessageBoxResult.Primary)
+            {
+                progressBar.Visibility = Visibility.Visible;
+                progressBar.IsIndeterminate = false;
+
+                try
+                {
+                    var progress = new Progress<double>(value =>
+                    {
+                        progressBar.Value = value * 100;
+                    });
+
+                    await updateService.DownloadAndInstallUpdateAsync(updateInfo, progress);
+                }
+                catch (Exception ex)
+                {
+                    var errorBox = new Wpf.Ui.Controls.MessageBox
+                    {
+                        Title = LocalizationService.GetString("Update_ErrorTitle"),
+                        Content = string.Format(LocalizationService.GetString("Update_ErrorContent"), ex.Message),
+                        Width = 400
+                    };
+                    errorBox.PrimaryButtonText = null;
+                    errorBox.SecondaryButtonText = null;
+                    errorBox.IsPrimaryButtonEnabled = false;
+                    errorBox.IsSecondaryButtonEnabled = false;
+                    errorBox.CloseButtonText = "OK";
+                    await errorBox.ShowDialogAsync();
+                }
+            }
         }
 
         // ===== Приватные поля =====

@@ -28,7 +28,7 @@ namespace TaskbarHardwareMonitor.Widgets
     ///   Floating → SetParent(hwnd, IntPtr.Zero), стиль WS_POPUP, Topmost = true.
     ///
     /// FlyoutWindow всегда открывается как отдельное Topmost-окно; в режиме Taskbar
-    /// экранные координаты виджета считываются через PointToScreen(new Point(0, 0)).
+    /// экранные координаты виджета считываются через Win32 GetWindowRect с переводом в DIP.
     /// </summary>
     public partial class TaskbarWidgetWindow : Window
     {
@@ -68,6 +68,16 @@ namespace TaskbarHardwareMonitor.Widgets
         [DllImport("user32.dll", SetLastError = true, EntryPoint = "GetWindowLongPtrW")]
         private static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int nIndex);
 
+        /// <summary>Возвращает экранные координаты курсора в физических пикселях.</summary>
+        [DllImport("user32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetCursorPos(out POINT lpPoint);
+
+        /// <summary>Возвращает экранный прямоугольник окна в физических пикселях.</summary>
+        [DllImport("user32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
+
         // --- Константы Win32 ---
 
         /// <summary>EVENT_SYSTEM_FOREGROUND — смена активного (foreground) окна.</summary>
@@ -100,6 +110,28 @@ namespace TaskbarHardwareMonitor.Widgets
 
         #endregion
 
+        #region Win32 структуры
+
+        /// <summary>Точка в экранных координатах (физические пиксели).</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        private struct POINT
+        {
+            public int X;
+            public int Y;
+        }
+
+        /// <summary>Прямоугольник в экранных координатах (физические пиксели).</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+        }
+
+        #endregion
+
         #region Поля
 
         private AppConfig _config;
@@ -122,14 +154,25 @@ namespace TaskbarHardwareMonitor.Widgets
         }
 
         private readonly DispatcherTimer _topmostTimer;
-        private DispatcherTimer? _hoverDelayTimer;
-        private DispatcherTimer? _hideDelayTimer;
+        
+        /// <summary>Таймер проверки позиции курсора (раз в 150 мс) для надёжного обнаружения hover.</summary>
+        private DispatcherTimer? _hoverCheckTimer;
+        
         private FlyoutWindow? _flyout;
         private List<SensorItem> _allSensors = new();
         private bool _isDragging;
 
         /// <summary>true, если окно сейчас привязано как дочернее к Shell_TrayWnd через SetParent.</summary>
         private bool _isAttachedToTaskbar;
+
+        /// <summary>Время, когда курсор вошёл в прямоугольник виджета (для задержки 250 мс перед открытием).</summary>
+        private DateTime? _hoverStartTime;
+        
+        /// <summary>Время, когда курсор покинул прямоугольник виджета и flyout (для задержки 300 мс перед закрытием).</summary>
+        private DateTime? _leaveStartTime;
+        
+        /// <summary>true, если FlyoutWindow сейчас открыт.</summary>
+        private bool _isFlyoutOpen;
 
         #endregion
 
@@ -286,7 +329,7 @@ namespace TaskbarHardwareMonitor.Widgets
             // Делаем окно дочерним по отношению к панели задач
             SetParent(hwnd, taskbarHwnd);
 
-            // Меняем стиль: убираем WS_POPUP, добавляем WS_CHILD | WS_VISIBLE
+            // Меняем стиль: убираем WS_POPUP, добавляет WS_CHILD | WS_VISIBLE
             IntPtr stylePtr = GetWindowLongPtr(hwnd, GWL_STYLE);
             long style = stylePtr.ToInt64();
             style = (style & ~WS_POPUP) | WS_CHILD | WS_VISIBLE;
@@ -326,7 +369,7 @@ namespace TaskbarHardwareMonitor.Widgets
             // Отвязываем от панели задач → окно становится top-level
             SetParent(hwnd, IntPtr.Zero);
 
-            // Меняем стиль: убираем WS_CHILD, добавляем WS_POPUP | WS_VISIBLE
+            // Меняем стиль: убираем WS_CHILD, добавляет WS_POPUP | WS_VISIBLE
             IntPtr stylePtr = GetWindowLongPtr(hwnd, GWL_STYLE);
             long style = stylePtr.ToInt64();
             style = (style & ~WS_CHILD) | WS_POPUP | WS_VISIBLE;
@@ -434,12 +477,17 @@ namespace TaskbarHardwareMonitor.Widgets
                     EnsureTopmostViaSetWindowPos(helper.Handle);
             };
 
+            // Таймер проверки позиции курсора (раз в 150 мс) для надёжного обнаружения hover.
+            // Работает в обоих режимах (Taskbar и Floating), не полагается на WPF MouseEnter/MouseLeave,
+            // которые могут не срабатывать для WS_CHILD-окон в некоторых сборках Windows 11.
+            _hoverCheckTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
+            _hoverCheckTimer.Tick += HoverCheckTimer_Tick;
+
             SourceInitialized += OnSourceInitialized;
             Closed += (_, _) =>
             {
                 _topmostTimer.Stop();
-                _hoverDelayTimer?.Stop();
-                _hideDelayTimer?.Stop();
+                _hoverCheckTimer?.Stop();
                 _themeWatcher.Dispose();
                 UninstallForegroundHook();
             };
@@ -481,6 +529,9 @@ namespace TaskbarHardwareMonitor.Widgets
                 _topmostTimer.Start();
                 PositionFloating();
             }
+
+            // Запускаем таймер проверки позиции курсора (работает в обоих режимах)
+            _hoverCheckTimer?.Start();
         }
 
         #endregion
@@ -756,51 +807,115 @@ namespace TaskbarHardwareMonitor.Widgets
 
         #region Flyout (всплывающая карточка с подробными данными)
 
+        /// <summary>
+        /// Обработчик MouseEnter (no-op). Вся логика hover detection перенесена в HoverCheckTimer_Tick,
+        /// чтобы надёжно работать даже для WS_CHILD-окон в некоторых сборках Windows 11,
+        /// где Shell_TrayWnd перехватывает события мыши.
+        /// </summary>
         private void OnMouseEnter(object sender, EventArgs e)
         {
-            _hideDelayTimer?.Stop();
-            _hoverDelayTimer?.Stop();
-            _hoverDelayTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(_config.FlyoutHoverDelayMs) };
-            _hoverDelayTimer.Tick += (_, _) =>
-            {
-                _hoverDelayTimer!.Stop();
-                ShowFlyout();
-            };
-            _hoverDelayTimer.Start();
+            // No-op: вся логика в HoverCheckTimer_Tick
         }
 
+        /// <summary>
+        /// Обработчик MouseLeave (no-op). Вся логика hover detection перенесена в HoverCheckTimer_Tick,
+        /// чтобы надёжно работать даже для WS_CHILD-окон в некоторых сборках Windows 11,
+        /// где Shell_TrayWnd перехватывает события мыши.
+        /// </summary>
         private void OnMouseLeave(object sender, EventArgs e)
         {
-            _hoverDelayTimer?.Stop();
-            StartHideDelayTimer();
+            // No-op: вся логика в HoverCheckTimer_Tick
         }
 
-        private void StartHideDelayTimer()
+        /// <summary>
+        /// Таймер проверки позиции курсора (раз в 150 мс).
+        /// Использует Win32 GetCursorPos и GetWindowRect для надёжного обнаружения hover,
+        /// не полагаясь на WPF MouseEnter/MouseLeave.
+        /// <para>
+        /// Если курсор находится внутри прямоугольника виджета дольше 250 мс — открывает FlyoutWindow.
+        /// Если курсор ушёл за пределы прямоугольника виджета И за пределы FlyoutWindow — закрывает с задержкой 300 мс.
+        /// </para>
+        /// </summary>
+        private void HoverCheckTimer_Tick(object? sender, EventArgs e)
         {
-            _hideDelayTimer?.Stop();
-            _hideDelayTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
-            _hideDelayTimer.Tick += (_, _) =>
+            var helper = new WindowInteropHelper(this);
+            IntPtr widgetHwnd = helper.Handle;
+            if (widgetHwnd == IntPtr.Zero) return;
+
+            // Получаем позицию курсора в физических пикселях
+            if (!GetCursorPos(out POINT cursor)) return;
+
+            // Получаем прямоугольник виджета в физических пикселях
+            if (!GetWindowRect(widgetHwnd, out RECT widgetRect)) return;
+
+            // Проверяем, находится ли курсор внутри прямоугольника виджета
+            bool inWidget = cursor.X >= widgetRect.Left && cursor.X <= widgetRect.Right &&
+                            cursor.Y >= widgetRect.Top && cursor.Y <= widgetRect.Bottom;
+
+            // Проверяем, находится ли курсор внутри прямоугольника FlyoutWindow (если открыт)
+            bool inFlyout = false;
+            if (_flyout != null && _flyout.IsVisible)
             {
-                _hideDelayTimer!.Stop();
-                _flyout?.BeginHide();
-            };
-            _hideDelayTimer.Start();
+                var flyoutHelper = new WindowInteropHelper(_flyout);
+                IntPtr flyoutHwnd = flyoutHelper.Handle;
+                if (flyoutHwnd != IntPtr.Zero && GetWindowRect(flyoutHwnd, out RECT flyoutRect))
+                {
+                    inFlyout = cursor.X >= flyoutRect.Left && cursor.X <= flyoutRect.Right &&
+                               cursor.Y >= flyoutRect.Top && cursor.Y <= flyoutRect.Bottom;
+                }
+            }
+
+            // Если курсор внутри виджета или flyout
+            if (inWidget || inFlyout)
+            {
+                _leaveStartTime = null; // Сбрасываем таймер закрытия
+
+                // Если курсор внутри виджета и flyout ещё не открыт
+                if (inWidget && !_isFlyoutOpen)
+                {
+                    // Запоминаем время входа курсора в виджет
+                    if (_hoverStartTime == null)
+                        _hoverStartTime = DateTime.UtcNow;
+
+                    // Если курсор внутри виджета дольше 250 мс — открываем flyout
+                    if ((DateTime.UtcNow - _hoverStartTime.Value).TotalMilliseconds >= 250)
+                    {
+                        ShowFlyout();
+                        _isFlyoutOpen = true;
+                    }
+                }
+            }
+            else
+            {
+                // Курсор ушёл за пределы виджета и flyout
+                _hoverStartTime = null; // Сбрасываем таймер открытия
+
+                // Если flyout открыт — запускаем таймер закрытия
+                if (_isFlyoutOpen)
+                {
+                    if (_leaveStartTime == null)
+                        _leaveStartTime = DateTime.UtcNow;
+
+                    // Если курсор вне виджета и flyout дольше 300 мс — закрываем flyout
+                    if ((DateTime.UtcNow - _leaveStartTime.Value).TotalMilliseconds >= 300)
+                    {
+                        _flyout?.BeginHide();
+                        _isFlyoutOpen = false;
+                        _leaveStartTime = null;
+                    }
+                }
+            }
         }
 
+        /// <summary>
+        /// Создаёт FlyoutWindow (если ещё не создан) и показывает его с анимацией.
+        /// Позиция вычисляется в зависимости от режима размещения (Taskbar или Floating).
+        /// </summary>
         private void ShowFlyout()
         {
             if (_flyout == null)
             {
                 _flyout = new FlyoutWindow(_allSensors, _processRankingService);
-                _flyout.MouseEnter += (_, _) =>
-                {
-                    _hideDelayTimer?.Stop();
-                    _flyout.CancelHide();
-                };
-                _flyout.MouseLeave += (_, _) =>
-                {
-                    StartHideDelayTimer();
-                };
                 _flyout.PositionNeedsUpdate += (_, _) => RepositionFlyout();
             }
 
@@ -821,23 +936,65 @@ namespace TaskbarHardwareMonitor.Widgets
 
         /// <summary>
         /// Позиционирует Flyout для режима «На панели задач» — строго над виджетом.
-        /// Считывает экранные координаты виджета через PointToScreen(new Point(0, 0)),
-        /// что корректно работает как для встроенного (child) окна, так и для Topmost-окна.
-        /// Flyout всегда открывается как отдельное Topmost-окно строго над панелью задач.
+        /// Использует Win32 GetWindowRect для получения экранных координат виджета в физических пикселях,
+        /// затем переводит их в DIP (логические единицы WPF) с учётом DPI текущего монитора.
+        /// Получает WorkingArea текущего монитора через System.Windows.Forms.Screen.FromHandle
+        /// и размещает Flyout строго внутри WorkingArea с защитой от выхода за края экрана.
         /// </summary>
         private void PositionFlyoutForTaskbar(double popupHeight)
         {
             if (_flyout == null) return;
 
-            // Считываем экранные координаты левого верхнего угла виджета.
-            // Для child window (SetParent) PointToScreen корректно преобразует
-            // локальные координаты в экранные через позицию HWND.
-            var screenPos = PointToScreen(new Point(0, 0));
-            _flyout.Left = screenPos.X;
-            _flyout.Top = screenPos.Y - popupHeight - 8;
+            var helper = new WindowInteropHelper(this);
+            IntPtr widgetHwnd = helper.Handle;
+            if (widgetHwnd == IntPtr.Zero) return;
+
+            // Получаем экранный прямоугольник виджета в физических пикселях
+            if (!GetWindowRect(widgetHwnd, out RECT widgetRect)) return;
+
+            // Переводим физические пиксели в DIP (логические единицы WPF)
+            var source = PresentationSource.FromVisual(this);
+            if (source?.CompositionTarget == null) return;
+
+            var transform = source.CompositionTarget.TransformFromDevice;
+
+            // Переводим координаты виджета в DIP
+            var widgetTopLeftDip = transform.Transform(new Point(widgetRect.Left, widgetRect.Top));
+
+            // Получаем WorkingArea текущего монитора (в физических пикселях)
+            var screen = System.Windows.Forms.Screen.FromHandle(widgetHwnd);
+            var workAreaPhys = screen.WorkingArea;
+
+            // Переводим WorkingArea в DIP
+            var workAreaTopLeftDip = transform.Transform(new Point(workAreaPhys.Left, workAreaPhys.Top));
+            var workAreaBottomRightDip = transform.Transform(new Point(workAreaPhys.Right, workAreaPhys.Bottom));
+
+            // Позиция Flyout: над виджетом (с отступом 8 DIP)
+            double flyoutLeft = widgetTopLeftDip.X;
+            double flyoutTop = widgetTopLeftDip.Y - popupHeight - 8;
+
+            // Защита от выхода за левый край WorkingArea
+            if (flyoutLeft < workAreaTopLeftDip.X)
+                flyoutLeft = workAreaTopLeftDip.X;
+
+            // Защита от выхода за правый край WorkingArea
+            _flyout.UpdateLayout();
+            double flyoutWidth = _flyout.ActualWidth > 0 ? _flyout.ActualWidth : 340; // 340 = ширина из XAML
+            if (flyoutLeft + flyoutWidth > workAreaBottomRightDip.X)
+                flyoutLeft = workAreaBottomRightDip.X - flyoutWidth;
+
+            // Защита от выхода за верхний край WorkingArea
+            if (flyoutTop < workAreaTopLeftDip.Y)
+                flyoutTop = workAreaTopLeftDip.Y;
+
+            _flyout.Left = flyoutLeft;
+            _flyout.Top = flyoutTop;
         }
 
-        /// <summary>Позиционирует Flyout для плавающего режима — под или над виджетом в зависимости от его положения на экране.</summary>
+        /// <summary>
+        /// Позиционирует Flyout для плавающего режима — под или над виджетом в зависимости от его положения на экране.
+        /// Использует SystemParameters.WorkArea (в DIP) для проверки границ экрана.
+        /// </summary>
         private void PositionFlyoutForFloating(double popupHeight)
         {
             if (_flyout == null) return;

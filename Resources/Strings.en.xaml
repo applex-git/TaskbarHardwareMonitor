@@ -10,6 +10,7 @@
 
     <!-- Sensor Settings -->
     <sys:String x:Key="SensorSettings_Title">Selected Sensor Settings</sys:String>
+    <sys:String x:Key="SensorSettings_DisplayName">Sensor Name</sys:String>
     <sys:String x:Key="SensorSettings_CustomLabel">Label (optional)</sys:String>
     <sys:String x:Key="SensorSettings_Row">Taskbar Row</sys:String>
     <sys:String x:Key="SensorSettings_Row1">Row 1</sys:String>
@@ -56,6 +57,51 @@
     <sys:String x:Key="SensorSettings_IconPresetSystem">System / PC</sys:String>
     <sys:String x:Key="SensorSettings_IconPresetUptime">Time / Uptime</sys:String>
     <sys:String x:Key="SensorSettings_IconPresetLoad">Load / Pulse</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetBoard">Board / Controller</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetGamepad">Game Mode / 3D</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFire">Heat / Hotspot</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSnowflake">Cooling / Cold</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetVram">VRAM / Cache</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetDownloadDouble">Download Stream</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetUploadDouble">Upload Stream</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetWifi">Wireless (Wi-Fi)</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetGlobe">Internet / Global</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetVoltage">Voltage / Battery</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetPlug">Power Consumption</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetChart">Load %</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetMonitor">Display / Monitor</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSpeaker">Audio / Speaker</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSun">Brightness / Backlight</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetRadar">Sensor / Radar</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSliders">Controller / PWM</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetGear">Settings / Gear</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetStar">Favorite Sensor</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetWarning">Warning / Limit</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetShield">Protection / Stable</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetPlay">Active Process</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSync">Refresh / Sync</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFolder">File System / Partition</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetMotherboard">Motherboard</sys:String>
+    <sys:String x:Key="SensorSettings_IconPreset3D">3D / Game Mode</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetHotspot">Heat / Hotspot</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetCooling">Cooling / Cold</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetTrafficIn">Inbound Traffic</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetTrafficOut">Outbound Traffic</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetEthernet">Ethernet / Wired</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetInternet">Internet</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetOutlet">Outlet / Power</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetActivity">Activity</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetDisplay">Display / FPS</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetAudio">Audio</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetBrightness">Brightness</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetSensor">Sensor</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetPwm">PWM / Fan</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetController">Controller</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFavorite">Favorite</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetProtection">Protection / Stable</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetProcess">Active Process</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetRefresh">Refresh / Cycle</sys:String>
+    <sys:String x:Key="SensorSettings_IconPresetFileSystem">File System / Partition</sys:String>
     <sys:String x:Key="SensorSettings_IconCustomPlaceholder">Custom glyph (\uE950)</sys:String>
 
     <!-- Widget Appearance -->
@@ -145,5 +191,16 @@
     <sys:String x:Key="Donate_UsdtLabel">USDT (Polygon network):</sys:String>
     <sys:String x:Key="Donate_CopyUsdt">Copy Address</sys:String>
     <sys:String x:Key="Donate_Copied">Copied ✓</sys:String>
+
+    <!-- Updates -->
+    <sys:String x:Key="Button_CheckUpdates">Check for Updates</sys:String>
+    <sys:String x:Key="Update_Title">Application Update</sys:String>
+    <sys:String x:Key="Update_AlreadyLatest">You have the latest version installed</sys:String>
+    <sys:String x:Key="Update_NewVersionAvailable">New version {0} is available</sys:String>
+    <sys:String x:Key="Update_ReleaseNotes">Release notes:</sys:String>
+    <sys:String x:Key="Update_UpdateNow">Update Now</sys:String>
+    <sys:String x:Key="Update_Later">Later</sys:String>
+    <sys:String x:Key="Update_ErrorTitle">Update Error</sys:String>
+    <sys:String x:Key="Update_ErrorContent">Failed to install update:\n{0}</sys:String>
 
 </ResourceDictionary>

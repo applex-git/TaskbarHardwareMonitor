@@ -198,6 +198,9 @@ namespace TaskbarHardwareMonitor
 
             // ===== Инициализация лёгких сервисов БЕЗ создания MainWindow =====
             InitializeCoreServices();
+
+            // ===== Фоновая проверка обновлений через 5 секунд после запуска =====
+            _ = CheckForUpdatesInBackgroundAsync();
         }
 
         protected override void OnExit(ExitEventArgs e)
@@ -424,6 +427,127 @@ namespace TaskbarHardwareMonitor
             _config = null;
 
             Shutdown();
+        }
+
+        #endregion
+
+        #region Фоновая проверка обновлений
+
+        /// <summary>
+        /// Фоновая проверка наличия новой версии через 5 секунд после запуска.
+        /// При обнаружении обновления показывает уведомление с предложением обновиться.
+        /// </summary>
+        private async Task CheckForUpdatesInBackgroundAsync()
+        {
+            try
+            {
+                await Task.Delay(5000);
+
+                var updateService = new UpdateService();
+                var updateInfo = await updateService.CheckForUpdatesAsync();
+
+                if (updateInfo == null)
+                    return;
+
+                // Показываем уведомление в UI-потоке
+                await Dispatcher.InvokeAsync(async () =>
+                {
+                    try
+                    {
+                        var content = new System.Windows.Controls.StackPanel { Margin = new System.Windows.Thickness(0, 4, 0, 0) };
+
+                        content.Children.Add(new System.Windows.Controls.TextBlock
+                        {
+                            Text = string.Format(LocalizationService.GetString("Update_NewVersionAvailable"), updateInfo.Version),
+                            FontWeight = System.Windows.FontWeights.SemiBold,
+                            FontSize = 14,
+                            Margin = new System.Windows.Thickness(0, 0, 0, 12),
+                            TextWrapping = System.Windows.TextWrapping.Wrap
+                        });
+
+                        if (!string.IsNullOrWhiteSpace(updateInfo.ReleaseNotes))
+                        {
+                            content.Children.Add(new System.Windows.Controls.TextBlock
+                            {
+                                Text = LocalizationService.GetString("Update_ReleaseNotes"),
+                                FontWeight = System.Windows.FontWeights.SemiBold,
+                                Margin = new System.Windows.Thickness(0, 0, 0, 4)
+                            });
+
+                            content.Children.Add(new System.Windows.Controls.TextBlock
+                            {
+                                Text = updateInfo.ReleaseNotes,
+                                TextWrapping = System.Windows.TextWrapping.Wrap,
+                                Margin = new System.Windows.Thickness(0, 0, 0, 12)
+                            });
+                        }
+
+                        var progressBar = new System.Windows.Controls.ProgressBar
+                        {
+                            Height = 4,
+                            IsIndeterminate = true,
+                            Visibility = System.Windows.Visibility.Collapsed,
+                            Margin = new System.Windows.Thickness(0, 8, 0, 0)
+                        };
+                        content.Children.Add(progressBar);
+
+                        var messageBox = new Wpf.Ui.Controls.MessageBox
+                        {
+                            Title = LocalizationService.GetString("Update_Title"),
+                            Content = content,
+                            Width = 500
+                        };
+
+                        messageBox.PrimaryButtonText = LocalizationService.GetString("Update_UpdateNow");
+                        messageBox.IsPrimaryButtonEnabled = true;
+                        messageBox.SecondaryButtonText = null;
+                        messageBox.IsSecondaryButtonEnabled = false;
+                        messageBox.CloseButtonText = LocalizationService.GetString("Update_Later");
+
+                        var result = await messageBox.ShowDialogAsync();
+                        if (result == Wpf.Ui.Controls.MessageBoxResult.Primary)
+                        {
+                            progressBar.Visibility = System.Windows.Visibility.Visible;
+                            progressBar.IsIndeterminate = false;
+
+                            try
+                            {
+                                var progress = new Progress<double>(value =>
+                                {
+                                    progressBar.Value = value * 100;
+                                });
+
+                                await updateService.DownloadAndInstallUpdateAsync(updateInfo, progress);
+                            }
+                            catch (Exception ex)
+                            {
+                                progressBar.Visibility = System.Windows.Visibility.Collapsed;
+
+                                var errorBox = new Wpf.Ui.Controls.MessageBox
+                                {
+                                    Title = LocalizationService.GetString("Update_ErrorTitle"),
+                                    Content = string.Format(LocalizationService.GetString("Update_ErrorContent"), ex.Message),
+                                    Width = 400
+                                };
+                                errorBox.PrimaryButtonText = null;
+                                errorBox.SecondaryButtonText = null;
+                                errorBox.IsPrimaryButtonEnabled = false;
+                                errorBox.IsSecondaryButtonEnabled = false;
+                                errorBox.CloseButtonText = "OK";
+                                await errorBox.ShowDialogAsync();
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        // Ошибка показа уведомления не должна мешать работе приложения
+                    }
+                });
+            }
+            catch
+            {
+                // Ошибка проверки обновлений не должна мешать работе приложения
+            }
         }
 
         #endregion

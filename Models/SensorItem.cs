@@ -43,7 +43,7 @@ namespace TaskbarHardwareMonitor.Models
         public string OriginalName
         {
             get => _originalName;
-            set { if (_originalName == value) return; _originalName = value; OnPropertyChanged(); }
+            set { if (_originalName == value) return; _originalName = value; OnPropertyChanged(); OnPropertyChanged(nameof(EffectiveName)); }
         }
 
         private string _hardwareName = string.Empty;
@@ -60,6 +60,45 @@ namespace TaskbarHardwareMonitor.Models
         {
             get => _customLabel;
             set { if (_customLabel == value) return; _customLabel = value; OnPropertyChanged(); }
+        }
+
+        private string _displayName = string.Empty;
+        /// <summary>Пользовательское название датчика для отображения во Flyout и списке. Если пустое — используется очищенное OriginalName.</summary>
+        public string DisplayName
+        {
+            get => _displayName;
+            set { if (_displayName == value) return; _displayName = value; OnPropertyChanged(); OnPropertyChanged(nameof(EffectiveName)); }
+        }
+
+        /// <summary>Эффективное имя датчика для отображения: если задан DisplayName — возвращает его, иначе — очищенное OriginalName (без префикса оборудования).</summary>
+        public string EffectiveName
+        {
+            get
+            {
+                if (!string.IsNullOrWhiteSpace(_displayName))
+                    return _displayName;
+                return ShortenSensorName(_originalName);
+            }
+        }
+
+        /// <summary>
+        /// Сокращает техническое имя датчика, убирая длинные префиксы оборудования до слэша.
+        /// Например: "AMD Ryzen 7 9700X / Temperature" → "Temperature",
+        /// "NVIDIA GeForce RTX 5070 / GPU Core" → "GPU Core".
+        /// </summary>
+        public static string ShortenSensorName(string originalName)
+        {
+            if (string.IsNullOrWhiteSpace(originalName))
+                return originalName;
+
+            // Ищем последний слэш с пробелами вокруг — это разделитель "Оборудование / Датчик"
+            int slashIndex = originalName.LastIndexOf(" / ", System.StringComparison.Ordinal);
+            if (slashIndex >= 0 && slashIndex < originalName.Length - 3)
+            {
+                return originalName.Substring(slashIndex + 3).Trim();
+            }
+
+            return originalName;
         }
 
         private int _order;
