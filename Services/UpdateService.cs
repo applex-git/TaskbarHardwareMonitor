@@ -5,6 +5,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Reflection;
+using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -156,26 +157,21 @@ namespace TaskbarHardwareMonitor.Services
                 if (string.IsNullOrEmpty(newExePath))
                     throw new Exception("Не найден TaskbarHardwareMonitor.exe в архиве обновления");
 
-                // Создаём батник для самозамены
                 var currentExePath = Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule?.FileName;
                 if (string.IsNullOrEmpty(currentExePath))
                     throw new Exception("Не удалось определить путь к текущему исполняемому файлу");
 
-                var updateCmdPath = Path.Combine(tempDir, "update.cmd");
+                // Формируем однострочный PowerShell-скрипт самозамены
+                var psScript = $"Start-Sleep -Seconds 2; Copy-Item -LiteralPath '{newExePath}' -Destination '{currentExePath}' -Force; Start-Process -LiteralPath '{currentExePath}'; Remove-Item -LiteralPath '{tempDir}' -Recurse -Force -ErrorAction SilentlyContinue";
 
-                var cmdContent = $@"@echo off
-timeout /t 2 /nobreak >nul
-copy /Y ""{newExePath}"" ""{currentExePath}""
-start """" ""{currentExePath}""
-rmdir /s /q ""{tempDir}""
-";
+                // Кодируем скрипт в Base64 (UTF-16LE) для -EncodedCommand
+                var encodedCommand = Convert.ToBase64String(Encoding.Unicode.GetBytes(psScript));
 
-                File.WriteAllText(updateCmdPath, cmdContent);
-
-                // Запускаем батник скрыто
+                // Запускаем powershell.exe скрыто, без профиля и без окна
                 var startInfo = new ProcessStartInfo
                 {
-                    FileName = updateCmdPath,
+                    FileName = "powershell.exe",
+                    Arguments = $"-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -EncodedCommand {encodedCommand}",
                     CreateNoWindow = true,
                     UseShellExecute = false
                 };
